@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Faisal Krishna General Store</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f5f5;
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:linear-gradient(90deg,#ff4e50,#f9d62e);
+    padding:15px 25px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.logo{
+    color:#fff;
+    font-size:26px;
+    font-weight:700;
+}
+
+.navbar ul{
+    list-style:none;
+    float:right;
+    margin-top:-30px;
+}
+
+.navbar ul li{
+    display:inline-block;
+    margin-left:12px;
+}
+
+.navbar ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.navbar ul li a:hover{
+    background:rgba(255,255,255,0.3);
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:400px;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+    url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+
+.hero-content h1{
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.hero-content p{
+    font-size:20px;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1350px;
+    margin:40px auto;
+    padding:0 15px;
+}
+
+.section-title{
+    font-size:32px;
+    color:#ff4e50;
+    margin-bottom:25px;
+    border-left:6px solid #ff4e50;
+    padding-left:12px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:22px;
+}
+
+/* CARD */
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 22px rgba(0,0,0,0.2);
+}
+
+.img-box{
+    width:100%;
+    height:220px;
+    overflow:hidden;
+}
+
+.product-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.card:hover .product-img{
+    transform:scale(1.08);
+}
+
+.card-content{
+    padding:16px;
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:8px;
+    color:#222;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:700;
+    color:#d63031;
+    margin-bottom:14px;
+}
+
+/* BUTTON */
+
+.btn-whatsapp{
+    display:block;
+    text-align:center;
+    background:#25d366;
+    color:#fff;
+    text-decoration:none;
+    padding:11px;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-whatsapp:hover{
+    background:#1ebc57;
+}
+
+/* FLOAT BUTTON */
+
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25d366;
+    color:#fff;
+    padding:15px 18px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    z-index:999;
+}
+
+/* FOOTER */
+
+footer{
+    background:#222;
+    color:#fff;
+    text-align:center;
+    padding:18px;
+    margin-top:40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.navbar ul{
+    float:none;
+    margin-top:15px;
+}
+
+.navbar ul li{
+    display:block;
+    margin:8px 0;
+}
+
+.hero{
+    height:300px;
+}
+
+.hero-content h1{
+    font-size:30px;
+}
+
+.hero-content p{
+    font-size:16px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+Farooq Kiryana General Store
+</div>
+
+<ul>
+
+<li><a href="#products">Products</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Farooq Kiryana General Store</h1>
+
+<p>Beauty & Personal Care Products</p>
+
+<p>Order on WhatsApp : 03133114333</p>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<div class="container">
+
+<section id="products">
+
+<h2 class="section-title">
+All Products
+</h2>
+
+<div class="grid">
+
+<!-- PRODUCT 1 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Glow & Lovely Cream</h3>
+
+<p>25g / 50g Fairness Cream</p>
+
+<div class="price">Rs. 180 - 350</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Glow%20Lovely"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Pond's White Beauty</h3>
+
+<p>35g / 100g Face Cream</p>
+
+<div class="price">Rs. 280 - 650</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Ponds%20White"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Sunsilk Black Shine</h3>
+
+<p>185ml Hair Shampoo</p>
+
+<div class="price">Rs. 405 - 450</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Sunsilk"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Pantene Anti Hairfall</h3>
+
+<p>185ml Hairfall Control</p>
+
+<div class="price">Rs. 428 - 450</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Pantene"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1607006483225-5625d0c1a2f0?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Lifebuoy Lemon Fresh</h3>
+
+<p>100g Bath Soap</p>
+
+<div class="price">Rs. 95</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Lifebuoy"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Lux Soap</h3>
+
+<p>Beauty Soap 100g</p>
+
+<div class="price">Rs. 120 - 180</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Lux%20Soap"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 7 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Pond's Bright Beauty Face Wash</h3>
+
+<p>100g Face Wash</p>
+
+<div class="price">Rs. 520</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Ponds%20Facewash"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 8 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Garnier Vitamin C Face Wash</h3>
+
+<p>100ml Face Wash</p>
+
+<div class="price">Rs. 619</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Garnier%20Vitamin%20C"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 9 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Dove Intense Repair</h3>
+
+<p>175ml Shampoo</p>
+
+<div class="price">Rs. 520</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Dove%20Repair"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 10 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1631730486572-22613f3b8e29?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Dettol Original Soap</h3>
+
+<p>110g Antiseptic Soap</p>
+
+<div class="price">Rs. 155</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Dettol"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 11 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Hair Color</h3>
+
+<p>Professional Hair Color</p>
+
+<div class="price">Rs. 699</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Hair%20Color"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PRODUCT 12 -->
+
+<div class="card">
+
+<div class="img-box">
+<img src="https://images.unsplash.com/photo-1559591937-abc6f6e9b5d9?q=80&w=800&auto=format&fit=crop" class="product-img">
+</div>
+
+<div class="card-content">
+
+<h3>Hand Wash</h3>
+
+<p>Liquid Hand Wash Bottle</p>
+
+<div class="price">Rs. 250</div>
+
+<a class="btn-whatsapp"
+href="https://wa.me/923133114333?text=Order%20Hand%20Wash"
+target="_blank">
+
+Order on WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- FLOAT WHATSAPP -->
+
+<a class="whatsapp-float"
+href="https://wa.me/923133114333"
+target="_blank">
+
+<i class="fab fa-whatsapp"></i> WhatsApp
+
+</a>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<h3>Faisal Krishna General Store</h3>
+
+<p>WhatsApp Order : 03133114333</p>
+
+<p>All Rights Reserved © 2026</p>
+
+</footer>
+
+</body>
+</html>

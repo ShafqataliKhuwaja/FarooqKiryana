@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farooq Kiryana General Store</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(rgba(248,249,250,0.95),rgba(248,249,250,0.95)),
+      url('https://images.unsplash.com/photo-1604712575972-f86e4e86e7fc?q=80&w=2000&auto=format&fit=crop');
+      background-size:cover;
+      background-attachment:fixed;
+      color:#222;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      background:rgba(139,0,0,0.9);
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    nav h1{
+      color:#ffcc00;
+      font-size:32px;
+      font-weight:bold;
+      text-shadow:2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      transition:0.4s;
+      padding:8px 12px;
+      border-radius:8px;
+    }
+
+    nav ul li a:hover{
+      color:#8b0000;
+      background:#ffcc00;
+      transform:scale(1.1);
+    }
+
+    /* HERO - GENERAL STORE BACKGROUND */
+    .hero{
+      height:90vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      flex-direction:column;
+      padding:20px;
+      background:
+      linear-gradient(rgba(139,0,0,0.7),rgba(139,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1604712575972-f86e4e86e7fc?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+    }
+
+    .hero h2{
+      font-size:60px;
+      color:#ffcc00;
+      animation:slide 2s ease;
+      text-shadow:3px 3px 8px rgba(0,0,0,0.7);
+    }
+
+    .hero p{
+      margin-top:15px;
+      font-size:22px;
+      max-width:700px;
+      color:white;
+      text-shadow:2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    @keyframes slide{
+      from{transform:translateY(-50px);opacity:0;}
+      to{transform:translateY(0);opacity:1;}
+    }
+
+    /* SECTION */
+    section{
+      padding:70px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:40px;
+      color:#8b0000;
+      font-weight:bold;
+      text-shadow:2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.5s;
+      box-shadow:0 8px 25px rgba(0,0,0,0.15);
+      border:2px solid #ffcc00;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 15px 40px rgba(139,0,0,0.3);
+      border-color:#8b0000;
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .card:hover img{
+      transform:scale(1.1);
+    }
+
+    .card-content{
+      padding:20px;
+      text-align:center;
+    }
+
+    .card-content h3{
+      color:#8b0000;
+      margin-bottom:10px;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .card-content p{
+      line-height:1.8;
+      font-size:16px;
+      color:#333;
+      margin-bottom:15px;
+    }
+
+    /* WHATSAPP BUTTON */
+    .whatsapp-btn{
+      display:inline-block;
+      background:linear-gradient(135deg,#25D366,#128C7E);
+      color:white;
+      padding:12px 25px;
+      border-radius:25px;
+      text-decoration:none;
+      font-weight:bold;
+      font-size:16px;
+      transition:all 0.3s ease;
+      box-shadow:0 4px 15px rgba(37,211,102,0.4);
+    }
+
+    .whatsapp-btn:hover{
+      transform:scale(1.1);
+      box-shadow:0 6px 20px rgba(37,211,102,0.6);
+    }
+
+    .whatsapp-btn i{
+      margin-right:8px;
+    }
+
+    footer{
+      background:#8b0000;
+      text-align:center;
+      padding:30px;
+      margin-top:50px;
+      font-size:18px;
+      color:#ffcc00;
+      font-weight:bold;
+    }
+
+    @media(max-width:768px){
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h2{
+        font-size:38px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Farooq Kiryana General Store</h1>
+    <ul>
+      <li><a href="#oils">Oils</a></li>
+      <li><a href="#tea">Tea</a></li>
+      <li><a href="#chilli">Red Chilli</a></li>
+      <li><a href="#cleaners">Cleaners</a></li>
+      <li><a href="#surf">Surf</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO - GENERAL STORE -->
+  <div class="hero">
+    <h2>Farooq Kiryana General Store</h2>
+    <p>
+      Cooking Oils, Tea, Red Chilli, Harpic, Surf and all Grocery items with latest prices. 
+      Order on WhatsApp: 03133114333
+    </p>
+  </div>
+
+  <!-- OILS -->
+  <section id="oils">
+    <h2 class="title">Cooking Oils</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Dalda Cooking Oil</h3>
+          <p>Price: Rs. 600 – 650 / litre</p>
+          <a href="https://wa.me/9233133114333?text=Order%20Dalda%20Cooking%20Oil" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Meezan Cooking Oil</h3>
+          <p>Price: Rs. 600 – 630 / litre</p>
+          <a href="https://wa.me/03133114333?text=Order%20Meezan%20Cooking%20Oil" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Habib Cooking Oil</h3>
+          <p>Price: Rs. 580 – 610 / litre</p>
+          <a href="https://wa.me/03133114333?text=Order%20Habib%20Cooking%20Oil" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Sufi Cooking Oil</h3>
+          <p>Price: Rs. 590 – 620 / litre</p>
+          <a href="https://wa.me/03133114333?text=Order%20Sufi%20Cooking%20Oil" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Tullo Cooking Oil</h3>
+          <p>Price: Rs. 560 – 590 / litre</p>
+          <a href="https://wa.me/03133114333?text=Order%20Tullo%20Cooking%20Oil" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Shahbaz Cooking Oil</h3>
+          <p>Price: Rs. 550 – 580 / litre</p>
+          <a href="https://wa.me/03133114333?text=Order%20Shahbaz%20Cooking%20Oil" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEA -->
+  <section id="tea">
+    <h2 class="title">Tea Products</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Tapal Danedar</h3>
+          <p>
+            1kg: Rs. 1800 – 1900 <br>
+            500g: Rs. 950 – 1000 <br>
+            250g: Rs. 500 – 550 <br>
+            125g: Rs. 250 – 300
+          </p>
+          <a href="https://wa.me/03133114333?text=Order%20Tapal%20Danedar%20Tea" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Tapal Family Mixture</h3>
+          <p>
+            1kg: Rs. 1750 – 1850 <br>
+            500g: Rs. 900 – 980 <br>
+            250g: Rs. 480 – 530 <br>
+            125g: Rs. 240 – 290
+          </p>
+          <a href="https://wa.me/03133114333?text=Order%20Tapal%20Family%20Mixture" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Tapal Green Tea</h3>
+          <p>
+            30 Tea Bags: Rs. 240 – 300 <br>
+            100g: Rs. 300 – 400
+          </p>
+          <a href="https://wa.me/03133114333?text=Order%20Tapal%20Green%20Tea" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Tapal Peshawari Kahwa</h3>
+          <p>100g: Rs. 350 – 450</p>
+          <a href="https://wa.me/03133114333?text=Order%20Tapal%20Peshawari%20Kahwa" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RED CHILLI -->
+  <section id="chilli">
+    <h2 class="title">Red Chilli Products</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>National Red Chilli</h3>
+          <p>200g — Rs. 220 – 320</p>
+          <a href="https://wa.me/03133114333?text=Order%20National%20Red%20Chilli" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Shan Lal Mirch</h3>
+          <p>200g — Rs. 230 – 340</p>
+          <a href="https://wa.me/03133114333?text=Order%20Shan%20Lal%20Mirch" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Mehran Red Chilli</h3>
+          <p>Rs. 180 – 300</p>
+          <a href="https://wa.me/03133114333?text=Order%20Mehran%20Red%20Chilli" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Ahmed Red Chilli</h3>
+          <p>Rs. 200 – 310</p>
+          <a href="https://wa.me/03133114333?text=Order%20Ahmed%20Red%20Chilli" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEANERS -->
+  <section id="cleaners">
+    <h2 class="title">Cleaners & Harpic</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Harpic Small Bottle</h3>
+          <p>Rs. 220 – 320</p>
+          <a href="https://wa.me/03133114333?text=Order%20Harpic%20Small" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Harpic Large Bottle</h3>
+          <p>Rs. 380 – 480</p>
+          <a href="https://wa.me/03133114333?text=Order%20Harpic%20Large" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Harpic Power Plus</h3>
+          <p>Rs. 450 – 650</p>
+          <a href="https://wa.me/03133114333?text=Order%20Harpic%20Power%20Plus" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Vim Dishwash Liquid</h3>
+          <p>Rs. 180 – 420</p>
+          <a href="https://wa.me/03133114333?text=Order%20Vim%20Dishwash" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURF - PRODUCTS FIXED -->
+  <section id="surf">
+    <h2 class="title">Surf Products</h2>
+    <div class="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Surf Excel 1kg</h3>
+          <p>Rs. 620</p>
+          <a href="https://wa.me/03133114333?text=Order%20Surf%20Excel%201kg" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Bonus Tristar 1kg</h3>
+          <p>Rs. 420</p>
+          <a href="https://wa.me/03133114333?text=Order%20Bonus%20Tristar%201kg" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1610552050890-fe99536c2614?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Ariel 1kg</h3>
+          <p>Rs. 680</p>
+          <a href="https://wa.me/03133114333?text=Order%20Ariel%201kg" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?q=80&w=1200&auto=format&fit=crop">
+        <div class="card-content">
+          <h3>Brite Maximum</h3>
+          <p>Rs. 300 – 450</p>
+          <a href="https://wa.me/03133114333?text=Order%20Brite%20Maximum" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Farooq Kiryana General Store | Khairpur Saida Goth | Order: 03133114333
+  </footer>
+
+</body>
+</html>
